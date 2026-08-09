@@ -3,6 +3,7 @@ using TehPers.Core.Api.DI;
 using TehPers.FishingOverhaul.Api;
 using TehPers.FishingOverhaul.Api.Content;
 using TehPers.FishingOverhaul.Api.Effects;
+using StardewModdingAPI.Utilities;
 
 namespace TehPers.FishingOverhaul.Services
 {
@@ -11,7 +12,12 @@ namespace TehPers.FishingOverhaul.Services
         public ConditionsCalculator ConditionsCalculator { get; }
         public FishingEffectEntry Entry { get; }
         public IFishingEffect Effect { get; }
-        public bool Enabled { get; private set; }
+        private readonly PerScreen<bool> _Enabled = new PerScreen<bool>();
+        public bool Enabled
+        {
+            get => _Enabled.Value;
+            private set => _Enabled.Value = value;
+        }
 
         public FishingEffectManager(
             IGlobalKernel kernel,
